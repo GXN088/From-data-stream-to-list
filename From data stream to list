@@ -1,0 +1,39 @@
+// Пакет, в котором находится класс
+package com.java.task.pro.task18.task1822;
+
+// Импорт необходимых классов
+import java.util.List;          // Для работы со списками
+import java.util.stream.Stream; // Для работы с потоками данных
+
+// Статический импорт метода toList() из Collectors
+import static java.util.stream.Collectors.toList;
+
+/* 
+Задача: Из потока данных в список
+Необходимо отфильтровать положительные числа из потока и собрать их в список
+*/
+
+// Основной класс решения
+public class Solution {
+
+    // Главный метод программы
+    public static void main(String[] args) {
+        // Создаем поток целых чисел из заданных значений
+        var numbers = Stream.of(-1, 10, 43, 0, -32, -4, 22);
+
+        // Получаем список положительных чисел и выводим каждое в консоль
+        getPositiveNumbers(numbers).forEach(System.out::println);
+    }
+
+    /**
+     * Метод для фильтрации положительных чисел из потока
+     * @param numbers - входной поток целых чисел
+     * @return список положительных чисел из входного потока
+     */
+    public static List<Integer> getPositiveNumbers(Stream<Integer> numbers) {
+        // Цепочка операций:
+        return numbers
+                .filter(number -> number > 0)  // Фильтруем - оставляем только положительные числа
+                .collect(toList());            // Собираем оставшиеся числа в список
+    }
+}
